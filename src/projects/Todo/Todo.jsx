@@ -6,6 +6,8 @@ import { MdDeleteForever } from "react-icons/md";
 export const Todo = ()=> {
     const [input, setInput] = useState("");
     const [task, setTask] = useState([]);
+    const [dateTime, setDateTime] = useState("");
+
     const handleInput = (v)=> {
         setInput(v);
     };
@@ -17,39 +19,52 @@ export const Todo = ()=> {
         };
         if(task.includes(input)) return;
         setTask((prev)=> [...prev, input]);
-        setTask((prev)=> console.log(...prev, input));
+        //setTask((prev)=> console.log(...prev, input));
         setInput("");
     };
+
+    //date time
+        setInterval(()=> {
+        const now = new Date();
+        const formatedDate = now.toLocaleDateString();
+        const formatedTime = now.toLocaleTimeString();
+        setDateTime(`${formatedDate}-${formatedTime}`)
+    },1000)
 
     return(
         <section className="">
             <header>
                 <h1 className="text-3xl font-bold underline">Todo List</h1>
+                <h2>{dateTime}</h2>
             </header>
             <section className="">
-                <form onSubmit={handleForm}>
+                <form onSubmit={handleForm}
+                    className="flex flex-auto ">
                     <div>
-                        <input className="invalid:border-pink-500 invalid:text-pink-600 focus:border-sky-500 focus:outline focus:outline-sky-500 focus:invalid:border-pink-500 focus:invalid:outline-pink-500 disabled:border-gray-200 disabled:bg-gray-50 disabled:text-gray-500 disabled:shadow-none dark:disabled:border-gray-700 dark:disabled:bg-gray-800/20 ..."
+                        <input className="min-w-0 flex-1 border border-gray-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                             type="text"
                             autoComplete="off"
                             value={input}
                             onChange={(e)=> handleInput(e.target.value)}
                             />
                     </div>
-                    <button>Add Task</button>
+                        <div dir="rtl">
+                        <button className="cursor-pointer bg-pink-300 transition hover:bg-ping-500 rounded-s-lg">Add Task</button>
+                        </div>
                 </form>
             </section>
-            <section>
-                <ul>
+            <section className="flex">
+                <ul className="">
                     {
                         task.map((currI, index)=> {
-                            return <li key={index}>
+                            return <li key={index}
+                                    className=" flex items-center justify-between gap-15 rounded-full ">
                                 <span>{currI}</span>
-                                <button>
-                                    <FaCheckCircle />
+                                <button className="flex items-center justify-between">
+                                    <FaCheckCircle className="cursor-pointer rounded-lg bg-green-500 text-white hover:bg-green-900"/>
                                 </button>
-                                <button>
-                                    <MdDeleteForever />
+                                <button className="flex items-center justify-between">
+                                    <MdDeleteForever className="cursor-pointer rounded-lg bg-red-500 text-white hover:bg-red-900"/>
                                 </button>
                             </li>
                         })
