@@ -1,4 +1,4 @@
-import { use } from "react";
+import { use, useEffect } from "react";
 import { useState } from "react";
 import { FaCheckCircle } from "react-icons/fa";
 import { MdDeleteForever } from "react-icons/md";
@@ -22,14 +22,27 @@ export const Todo = ()=> {
         //setTask((prev)=> console.log(...prev, input));
         setInput("");
     };
+    //console.log("hey");
 
     //date time
-        setInterval(()=> {
+    useEffect(()=> {
+        const inerval = setInterval(()=> {
         const now = new Date();
         const formatedDate = now.toLocaleDateString();
         const formatedTime = now.toLocaleTimeString();
         setDateTime(`${formatedDate}-${formatedTime}`)
-    },1000)
+    },1000);
+
+    return ()=> clearInterval(inerval);
+    }, [dateTime]);
+        
+    const handleDelete = (value)=> {
+        console.log(value);
+        console.log(task);
+        const updateTask = task.filter((currI)=> currI === value);
+        setTask(updateTask);
+        
+    }
 
     return(
         <section className="">
@@ -63,7 +76,8 @@ export const Todo = ()=> {
                                 <button className="flex items-center justify-between">
                                     <FaCheckCircle className="cursor-pointer rounded-lg bg-green-500 text-white hover:bg-green-900"/>
                                 </button>
-                                <button className="flex items-center justify-between">
+                                <button className="flex items-center justify-between"
+                                        onClick={()=>handleDelete(currI)}>
                                     <MdDeleteForever className="cursor-pointer rounded-lg bg-red-500 text-white hover:bg-red-900"/>
                                 </button>
                             </li>
