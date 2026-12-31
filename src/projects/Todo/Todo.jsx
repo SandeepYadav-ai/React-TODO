@@ -5,9 +5,14 @@ import { MdDeleteForever } from "react-icons/md";
 import { TodoForm } from "./TodoForm";
 import { TodoList } from "./TodoList";
 
+const todoKey = "jsTodo";
+
 export const Todo = ()=> {
-    
-    const [task, setTask] = useState([]);
+    const [task, setTask] = useState(()=> {
+        const rawTodo = localStorage.getItem(todoKey);
+        if(!rawTodo) return [];
+        return JSON.parse(rawTodo); //convet str to array
+    });
     const [dateTime, setDateTime] = useState("");
 
     
@@ -61,6 +66,9 @@ export const Todo = ()=> {
         });
         setTask(updatedTask);
     }
+
+    //add data to LocalStorage
+    localStorage.setItem("jsTodo", JSON.stringify(task)); //convert array to str
 
     return(
         <section className="">
