@@ -3,6 +3,7 @@ import { useState } from "react";
 import { FaCheckCircle } from "react-icons/fa";
 import { MdDeleteForever } from "react-icons/md";
 import { TodoForm } from "./TodoForm";
+import { TodoList } from "./TodoList";
 
 export const Todo = ()=> {
     
@@ -38,13 +39,27 @@ export const Todo = ()=> {
     const handleDelete = (value)=> {
         console.log(value);
         console.log(task);
-        const updateTask = task.filter((currI)=> currI !== value);
+        const updateTask = task.filter((currI)=> currI.content !== value);
         setTask(updateTask);
     };
 
     //clear all todo data
     const handleClear = ()=> {
         setTask([]);
+    };
+
+    //todo handlechecked functionality
+    const handleChecked = (tasks)=> {
+        const updatedTask = task.map((currI)=> {
+            if(currI.content === tasks){
+                return {
+                    ...currI, checked: !currI.checked
+                }
+            }else{
+                return currI;
+            }
+        });
+        setTask(updatedTask);
     }
 
     return(
@@ -58,17 +73,15 @@ export const Todo = ()=> {
                 <ul className="">
                     {
                         task.map((currI, index)=> {
-                            return <li key={index}
-                                    className=" flex items-center justify-between gap-15 rounded-full ">
-                                <span>{currI}</span>
-                                <button className="flex items-center justify-between">
-                                    <FaCheckCircle className="cursor-pointer rounded-lg bg-green-500 text-white hover:bg-green-900"/>
-                                </button>
-                                <button className="flex items-center justify-between"
-                                        onClick={()=>handleDelete(currI)}>
-                                    <MdDeleteForever className="cursor-pointer rounded-lg bg-red-500 text-white hover:bg-red-900"/>
-                                </button>
-                            </li>
+                            return (
+                                <TodoList 
+                                    key={currI.id}
+                                    data={currI.content}
+                                    checked={currI.checked}
+                                    onHandleDeleteTodo={handleDelete}
+                                    onHandleCheckedTodo={handleChecked}
+                                    />
+                            );
                         })
                     }
                 </ul>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 export const TodoForm = ({onAddTodo})=> {
-    const [input, setInput] = useState({});
+    const [input, setInput] = useState({ id: "", content: "", checked: false });
 
     const handleInput = (value)=> {
         setInput({id:value, content:value, checked:false});
@@ -10,7 +10,7 @@ export const TodoForm = ({onAddTodo})=> {
     const handleForm = function(e){
         e.preventDefault();
         onAddTodo(input);
-        setInput("");
+        setInput({ id: "", content: "", checked: false});
         };
         
     return(
