@@ -1,10 +1,10 @@
 import { useState } from "react";
 
 export const TodoForm = ({onAddTodo})=> {
-    const [input, setInput] = useState("");
+    const [input, setInput] = useState({});
 
-    const handleInput = (v)=> {
-        setInput(v);
+    const handleInput = (value)=> {
+        setInput({id:value, content:value, checked:false});
     };
 
     const handleForm = function(e){
@@ -21,7 +21,7 @@ export const TodoForm = ({onAddTodo})=> {
                         <input className="min-w-0 flex-1 border border-gray-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                             type="text"
                             autoComplete="off"
-                            value={input}
+                            value={input.content}
                             onChange={(e)=> handleInput(e.target.value)}
                             />
                     </div>

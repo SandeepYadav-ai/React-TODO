@@ -11,8 +11,10 @@ export const Todo = ()=> {
 
     
     const handleForm = function(input){
-        
-        if(!input) return;
+        const {id, content, checked } = input;
+        //to check if the input fieled inempty or not
+        if(!content) return;
+        //to check if the data is allready existing or not
         if(task.includes(input)) return;
         setTask((prev)=> [...prev, input]);
         //setTask((prev)=> console.log(...prev, input));
